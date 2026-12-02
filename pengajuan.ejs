@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pengajuan - Siswacare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+         body {
+    background: #f4f6fb;
+    color: #1e293b;
+    padding: 30px;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -5%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            rgba(16, 43, 80, 0.65),
+            rgba(16, 43, 80, 0.75)
+        ),
+        url('/images/ft.jpg') center / cover no-repeat;
+
+    animation: dashboardZoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes dashboardZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.10);
+    }
+}
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        .content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #172554;
+        }
+
+        .status {
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+             .export-btn {
+                display: inline-block;
+                background: #172554;
+                color: white;
+                padding: 11px 18px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                margin-top: 15px;
+                transition: 0.3s;
+            }
+
+                .export-btn:hover {
+                    background: #1d4ed8;
+                }
+
+                 .back {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    color: #172554;
+    padding: 14px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.back:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="/petugas/dashboard" class="back">
+             Kembali ke Dashboard
+        </a>
+
+        <div class="header">
+            <h1>Data Pengajuan Siswa</h1>
+            <p>Daftar pengajuan kondisi dan dukungan siswa Siswacare.</p>
+        </div>
+
+        <div class="content">
+            <h2>Daftar Pengajuan</h2>
+
+            <a href="/petugas/export-pdf" class="export-btn">
+                 Export PDF
+            </a>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Siswa</th>
+                        <th>Kelas</th>
+                        <th>Alamat</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (pengajuan.length > 0) { %>
+                        <% pengajuan.forEach((item, index) => { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td><%= item.nama %></td>
+                                <td><%= item.kelas || '-' %></td>
+                                <td><%= item.alamat %></td>
+                                <td class="status">
+                                    <%= item.status.replace(/_/g, ' ') %>
+                                </td>
+                                 <td>
+
+    <a href="/petugas/pengajuan/<%= item.id %>"
+       style="
+           display: inline-block;
+           background: #1d4ed8;
+           color: white;
+           padding: 8px 14px;
+           border-radius: 6px;
+           text-decoration: none;
+       ">
+        Detail
+    </a>
+</td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Belum ada pengajuan siswa.
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

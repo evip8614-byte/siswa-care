@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pengajuan - Siswacare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+         body {
+    background: #f4f6fb;
+    color: #1e293b;
+    padding: 30px;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -5%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            rgba(16, 43, 80, 0.65),
+            rgba(16, 43, 80, 0.75)
+        ),
+        url('/images/ft.jpg') center / cover no-repeat;
+
+    animation: dashboardZoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes dashboardZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.10);
+    }
+}
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000010;
+        }
+
+        h1 {
+            color: #14284b;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #68758b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce8;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        /* Khusus tombol foto pendukung */
+#foto {
+    background: #eff6ff;
+    border: 2px dashed #2563eb;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+#foto::file-selector-button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    margin-right: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#foto::file-selector-button:hover {
+    background: #1d4ed8;
+}
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #a12626;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #193b70;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-right: 10px;
+            color: #193b70;
+            text-decoration: none;
+        }
+
+        /* Card tombol form */
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+/* Tombol kembali */
+.form-actions .back {
+    display: inline-block;
+    margin: 0;
+    padding: 12px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    background: #800020;
+}
+
+/* Tombol kirim */
+.form-actions button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #193b70;
+    color: white;
+}
+
+.form-actions button:hover {
+    background: #2563eb;
+}
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <h1>Form Kondisi Siswa</h1>
+
+        <p class="description">
+            Silakan isi formulir ini dengan jujur dan sesuai kondisi kamu.
+            Informasi yang diberikan akan digunakan sekolah untuk memberikan
+            dukungan yang sesuai. Jika ada pertanyaan yang tidak ingin dijawab,
+            kamu bisa memilih opsi tersebut.
+        </p>
+
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+
+        <form action="/siswa/pengajuan" method="POST"onsubmit="console.log('Panjang data foto:', document.getElementById('fotoBase64').value.length)>
+
+            <div class="field">
+                <label>Alamat Tempat Tinggal</label>
+                <textarea name="alamat" required><%= pengajuan ? pengajuan.alamat : '' %></textarea>
+            </div>
+
+            <div class="field">
+                <label>Status Tinggal</label>
+                <select name="status_tinggal" required>
+                    <option value="">Pilih status tinggal</option>
+                    <option value="bersama_orang_tua" <%= pengajuan && pengajuan.status_tinggal === 'bersama_orang_tua' ? 'selected' : '' %>>Bersama orang tua</option>
+                    <option value="wali_keluarga" <%= pengajuan && pengajuan.status_tinggal === 'wali_keluarga' ? 'selected' : '' %>>Wali keluarga</option>
+                    <option value="kos" <%= pengajuan && pengajuan.status_tinggal === 'kos' ? 'selected' : '' %>>Kos</option>
+                    <option value="lainnya" <%= pengajuan && pengajuan.status_tinggal === 'lainnya' ? 'selected' : '' %>>Lainnya</option>
+                    <option value="tidak_ingin_menjawab" <%= pengajuan && pengajuan.status_tinggal === 'tidak_ingin_menjawab' ? 'selected' : '' %>>Tidak ingin menjawab</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Kondisi Hunian</label>
+                <select name="kondisi_hunian" required>
+                    <option value="">Pilih kondisi hunian</option>
+                    <option value="layak" <%= pengajuan && pengajuan.kondisi_hunian === 'layak' ? 'selected' : '' %>>Layak</option>
+                    <option value="cukup" <%= pengajuan && pengajuan.kondisi_hunian === 'cukup' ? 'selected' : '' %>>Cukup</option>
+                    <option value="perlu_perbaikan" <%= pengajuan && pengajuan.kondisi_hunian === 'perlu_perbaikan' ? 'selected' : '' %>>Perlu perbaikan</option>
+                    <option value="tidak_ingin_menjawab" <%= pengajuan && pengajuan.kondisi_hunian === 'tidak_ingin_menjawab' ? 'selected' : '' %>>Tidak ingin menjawab</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Kondisi Keluarga</label>
+                <select name="kondisi_keluarga" required>
+                    <option value="">Pilih kondisi keluarga</option>
+                    <option value="tinggal_dengan_orang_tua" <%= pengajuan && pengajuan.kondisi_keluarga === 'tinggal_dengan_orang_tua' ? 'selected' : '' %>>Tinggal dengan orang tua</option>
+                    <option value="salah_satu_orang_tua" <%= pengajuan && pengajuan.kondisi_keluarga === 'salah_satu_orang_tua' ? 'selected' : '' %>>Tinggal dengan salah satu orang tua</option>
+                    <option value="wali_keluarga" <%= pengajuan && pengajuan.kondisi_keluarga === 'wali_keluarga' ? 'selected' : '' %>>Wali keluarga</option>
+                    <option value="lainnya" <%= pengajuan && pengajuan.kondisi_keluarga === 'lainnya' ? 'selected' : '' %>>Lainnya</option>
+                    <option value="tidak_ingin_menjawab" <%= pengajuan && pengajuan.kondisi_keluarga === 'tidak_ingin_menjawab' ? 'selected' : '' %>>Tidak ingin menjawab</option>
+                </select>
+            </div>
+
+            <div class="field">
+    <label>Foto Pendukung </label>
+
+    <input
+        type="file"
+        id="foto"
+        accept=".jpg,.jpeg,.png"
+    >
+
+    <input
+        type="hidden"
+        name="foto"
+        id="fotoBase64"
+    >
+
+    <p class="hint">
+        Format JPG atau PNG, maksimal 2 MB.
+        Gunakan foto dummy.
+    </p>
+
+    <% if (pengajuan && pengajuan.foto) { %>
+    <p>Foto yang tersimpan:</p>
+
+    <img
+        src="/siswa/foto/<%= encodeURIComponent(pengajuan.foto) %>"
+        alt="Foto pendukung"
+        style="max-width: 220px;"
+    >
+<% } %>
+</div>
+
+            <div class="field">
+                <label>Kendala yang Sedang Dihadapi (Opsional)</label>
+                <textarea name="kendala"><%= pengajuan ? pengajuan.kendala || '' : '' %></textarea>
+                <p class="hint">Ceritakan kendala yang ingin kamu sampaikan kepada pihak sekolah.</p>
+            </div>
+
+            <div class="form-actions">
+
+    <a href="/siswa/dashboard" class="back">
+        Kembali
+    </a>
+
+    <button type="submit">
+        <%= pengajuan ? 'Simpan Perubahan' : 'Kirim Pengajuan' %>
+    </button>
+
+</div>
+        </form>
+    </main>
+
+    <!-- SCRIPT FOTO PENDUKUNG -->
+    <script>
+        const inputFoto = document.getElementById('foto');
+        const fotoBase64 = document.getElementById('fotoBase64');
+
+        inputFoto.addEventListener('change', function () {
+            const file = this.files[0];
+            fotoBase64.value = '';
+
+            if (!file) return;
+
+            const tipeValid = ['image/jpeg', 'image/png'];
+
+            if (!tipeValid.includes(file.type)) {
+                alert('Foto harus JPG atau PNG!');
+                this.value = '';
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran foto maksimal 2 MB!');
+                this.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                fotoBase64.value = reader.result;
+            };
+
+            reader.readAsDataURL(file);
+        });
+    </script>
+
+</body>
+</html>

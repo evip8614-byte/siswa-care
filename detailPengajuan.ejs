@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pengajuan - Siswacare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+         body {
+    background: #f4f6fb;
+    color: #1e293b;
+    padding: 30px;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -5%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            rgba(16, 43, 80, 0.65),
+            rgba(16, 43, 80, 0.75)
+        ),
+        url('/images/ft.jpg') center / cover no-repeat;
+
+    animation: dashboardZoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes dashboardZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.10);
+    }
+}
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        .item {
+            margin-bottom: 17px;
+        }
+
+        .item label {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .item p {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        .item select,
+        .item textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        form button {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .back {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    color: #172554;
+    padding: 14px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.back:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="/petugas/pengajuan" class="back">
+             Kembali ke Data Pengajuan
+        </a>
+
+        <div class="header">
+            <h1>Detail Pengajuan Siswa</h1>
+            <p>Informasi lengkap pengajuan Siswacare</p>
+        </div>
+
+        <div class="card">
+            <h2>Data Siswa</h2>
+
+            <div class="item">
+                <label>Nama Siswa</label>
+                <p><%= data.nama %></p>
+            </div>
+
+            <div class="item">
+                <label>Kelas</label>
+                <p><%= data.kelas || '-' %></p>
+            </div>
+
+            <div class="item">
+                <label>Username</label>
+                <p><%= data.username %></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Informasi Pengajuan</h2>
+
+            <div class="item">
+                <label>Alamat</label>
+                <p><%= data.alamat %></p>
+            </div>
+
+            <div class="item">
+                <label>Status Tinggal</label>
+                <p><%= data.status_tinggal.replace(/_/g, ' ') %></p>
+            </div>
+
+            <div class="item">
+                <label>Kondisi Hunian</label>
+                <p><%= data.kondisi_hunian.replace(/_/g, ' ') %></p>
+            </div>
+
+            <div class="item">
+                <label>Kondisi Keluarga</label>
+                <p><%= data.kondisi_keluarga.replace(/_/g, ' ') %></p>
+            </div>
+
+            <div class="item">
+                <label>Kendala</label>
+                <p><%= data.kendala || 'Tidak ada keterangan' %></p>
+            </div>
+
+            <div class="item">
+                <label>Status Pengajuan</label>
+                <p><%= data.status.replace(/_/g, ' ') %></p>
+            </div>
+        </div>
+
+        <div class="card">
+    <h2>Foto Pendukung Siswa</h2>
+
+    <% if (data.foto) { %>
+        <img
+            src="/petugas/foto/<%= encodeURIComponent(data.foto) %>"
+            alt="Foto Pendukung Siswa"
+            style="
+                max-width: 300px;
+                max-height: 300px;
+                object-fit: contain;
+                border-radius: 10px;
+                border: 1px solid #e2e8f0;
+            "
+        >
+    <% } else { %>
+        <p>Belum ada foto pendukung.</p>
+    <% } %>
+</div>
+
+        <div class="card">
+            <h2>Catatan Petugas</h2>
+
+            <div class="item">
+                <label>Pesan untuk Siswa</label>
+                <p><%= data.pesan_siswa || 'Belum ada pesan' %></p>
+            </div>
+
+            <div class="item">
+                <label>Catatan Internal</label>
+                <p><%= data.catatan_internal || 'Belum ada catatan' %></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Perbarui Pengajuan</h2>
+
+            <form action="/petugas/pengajuan/<%= data.id %>/update" method="POST">
+
+                <div class="item">
+                    <label for="status">Status Pengajuan</label>
+                    <select id="status" name="status" required>
+                        <option value="belum_ditinjau" <%= data.status === 'belum_ditinjau' ? 'selected' : '' %>>Belum Ditinjau</option>
+                        <option value="perlu_komunikasi" <%= data.status === 'perlu_komunikasi' ? 'selected' : '' %>>Perlu Komunikasi</option>
+                        <option value="dirujuk_bk" <%= data.status === 'dirujuk_bk' ? 'selected' : '' %>>Dirujuk BK</option>
+                        <option value="dalam_pendampingan" <%= data.status === 'dalam_pendampingan' ? 'selected' : '' %>>Dalam Pendampingan</option>
+                        <option value="selesai" <%= data.status === 'selesai' ? 'selected' : '' %>>Selesai</option>
+                    </select>
+                </div>
+
+                <div class="item">
+                    <label for="pesan_siswa">Pesan untuk Siswa</label>
+                    <textarea id="pesan_siswa" name="pesan_siswa" rows="4"><%= data.pesan_siswa || '' %></textarea>
+                </div>
+
+                <div class="item">
+                    <label for="catatan_internal">Catatan Internal (hanya petugas)</label>
+                    <textarea id="catatan_internal" name="catatan_internal" rows="4"><%= data.catatan_internal || '' %></textarea>
+                </div>
+
+                <button type="submit">Simpan Perubahan</button>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

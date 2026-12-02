@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - Siswacare</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <h1>Siswacare</h1>
+            <p>
+                Sistem Informasi Pelayanan dan
+                Kesejahteraan Siswa.
+            </p>
+            <div class="school-decoration"></div>
+            <div class="login-footer">
+                Membantu sekolah memberikan
+                pelayanan terbaik bagi siswa.
+            </div>
+        </div>
+
+        <div class="login-right">
+            <h2>Daftar Akun</h2>
+            <p>Silakan buat akun siswa baru</p>
+
+            <form action="/register" method="POST">
+
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama"
+                    placeholder="Masukkan nama lengkap" required>
+
+                <label>Username</label>
+                <input type="text" name="username"
+                    placeholder="Buat username" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                    placeholder="Buat password" required>
+
+                <label>Kelas</label>
+                <input type="text" name="kelas"
+                    placeholder="Contoh: XI RPL 1" required>
+
+                <button type="submit">Daftar</button>
+
+            </form>
+
+            <p>Sudah punya akun? <a href="/login">Login</a></p>
+
+            <small>© 2026 Siswacare</small>
+        </div>
+
+    </div>
+
+</body>
+</html>
